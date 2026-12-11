@@ -1,0 +1,14 @@
+[integration]
+id = "floo"
+name = "Floo"
+description = "Build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage"
+category = "cloud"
+transport = "stdio"
+command = "npx"
+args = ["-y", "mcp-remote", "https://api.getfloo.com/mcp", "--header", "Authorization: Bearer ${FLOO_KEY}"]
+
+[integration.env]
+FLOO_KEY = { required = true, description = "Floo API key" }
+
+[integration.oauth]
+enabled = false
